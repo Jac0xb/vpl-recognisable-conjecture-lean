@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "VplRecognisable.dvpa_preimage_leftTranslates_card_le",
+    "VplRecognisable.dvpa_preimage_recognisable_and_dfa",
+    "VplRecognisable.nvpa_determinization",
+    "VplRecognisable.ciobanu_turaev_conjecture_1",
+    "VplRecognisable.recognisable_preimage_dvpa",
+    "VplRecognisable.word_problem_vpl_card_le",
+    "VplRecognisable.zmod_sharpness_calibration"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
