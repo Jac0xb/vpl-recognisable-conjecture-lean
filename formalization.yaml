@@ -35,7 +35,7 @@ sources:
     authors: ["Laura Ciobanu", "Daniel Turaev"]
     year: 2026
     location: "https://arxiv.org/abs/2604.22375"
-    type: "preprint"
+    type: "paper"
     relationship: "background"
     note: >-
       Submitted April 24, 2026 (v1; math.GR, cs.FL; full version of conference paper accepted to
