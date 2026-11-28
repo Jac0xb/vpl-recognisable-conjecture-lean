@@ -78,11 +78,10 @@ automation:
       framework: "Automated theorem proving workflow"
       tool_setup: "AI-assisted mathematical proof discovery and Lean 4.35.0 formalization with Mathlib."
   notes: >-
-    Formalized in Lean 4.35.0 with Mathlib (6 Lean modules, 1,590 lines total: Challenge, Solution,
-    VplRecognisable, VplRecognisable/{Defs,Core,Determinization}; 0 sorry outside Challenge.lean, 0
-    native_decide, 0 set_option, 0 warnings outside Challenge.lean). Built cleanly via `lake build`
-    (1,178 jobs, exit 0) and passed 6-kernel `lake comparator --paranoid` (`Your solution is okay!`;
-    lean4lean 7,525 decls, con-leche/con-ron 7,528 decls --verified).
+    Formalized in Lean 4.35.0 with Mathlib with AI assistance under human review by Jacob (@Jac0xb).
+    Checked locally prior to submission with `lake build` and `lake comparator --config
+    comparator.json --paranoid`; authoritative build, warning, and kernel verification results for
+    this commit are recorded in Palomar's mechanical verification report.
 fidelity:
   divergences: >-
     None known relative to Definition 1 and Conjecture 1 of arXiv:2604.22375.
@@ -90,10 +89,11 @@ review:
   status: "self-assessed"
   reviewers: ["Jacob (@Jac0xb)"]
   notes: >-
-    Definitions verified against Definition 1 and Conjecture 1 of arXiv:2604.22375. Independently
-    built from scratch under Lean v4.35.0 (1,178 jobs, exit 0, 0 warnings outside Challenge.lean)
-    and verified across all 6 kernels via `lake comparator --paranoid` (`Your solution is okay!`;
-    lean4lean 7,525 decls, con-leche/con-ron 7,528 decls --verified).
+    Definitions, theorem statements, and provenance self-assessed by Jacob (@Jac0xb) prior to
+    submission. Verified locally with `lake build` and `lake comparator --config comparator.json
+    --paranoid` (permitted axioms strictly [propext, Quot.sound, Classical.choice], no `sorry` or
+    `native_decide` in Solution modules); authoritative build, warning, and kernel checks for this
+    commit are recorded in Palomar's mechanical verification report.
 alignment:
   namespace: "VplRecognisable"
   statements:
