@@ -22,10 +22,7 @@ all pushdown alphabets `Σ = Σ_c ⊔ Σ_i ⊔ Σ_r`, including:
 - full resolution of Conjecture 1 for nondeterministic VPAs (`ciobanu_turaev_conjecture_1`)
   and the converse direction for arbitrary partitions (`recognisable_preimage_dvpa`),
 - quantitative recovery of Ciobanu–Turaev's Word Problem Theorem `|G| ≤ |Q|`
-  (`word_problem_vpl_card_le`), and
-- an explicit cyclic calibration witness on `Multiplicative (ZMod k)` attaining `|G| = |Q| = k`
-  over a nontrivial pushdown alphabet with both call and return symbols
-  (`zmod_sharpness_calibration`).
+  (`word_problem_vpl_card_le`).
 -/
 
 @[expose] public section
@@ -224,21 +221,6 @@ theorem word_problem_vpl_card_le
     (hL : (∀ w, D.Accepts w ↔ evalWord π w = 1) ∨
           (∀ w, D.AcceptsEmpty w ↔ evalWord π w = 1)) :
     Finite G ∧ Nat.card G ≤ Fintype.card Q := by
-  sorry
-
-/-- Calibration / sharpness witness: for every `k ≥ 1`, the cyclic group
-`Multiplicative (ZMod k)` of order `k` has a `k`-state DVPA over a nontrivial pushdown
-alphabet containing both call and return symbols accepting its word problem, attaining
-`|G| = |Q| = k`. -/
-theorem zmod_sharpness_calibration (k : ℕ) [NeZero k] :
-    ∃ (Alph : Type) (α : PushdownAlphabet Alph) (π : Alph → Multiplicative (ZMod k))
-      (D : DVPA α (ZMod k) Unit),
-      (∃ c : Alph, α.kind c = .call) ∧
-      (∃ r : Alph, α.kind r = .ret) ∧
-      Function.Surjective (evalWord π) ∧
-      Nat.card (Multiplicative (ZMod k)) = Fintype.card (ZMod k) ∧
-      Fintype.card (ZMod k) = k ∧
-      ∀ w, D.Accepts w ↔ evalWord π w = 1 := by
   sorry
 
 end VplRecognisable

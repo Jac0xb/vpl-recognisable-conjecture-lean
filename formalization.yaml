@@ -1,136 +1,137 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-version: "v0.4"
-
+version: v0.4
 project:
-  name: "Visibly Pushdown Languages in Groups: Resolution of Ciobanu-Turaev Conjecture 1 (arXiv:2604.22375)"
+  name: 'Visibly Pushdown Languages in Groups: Resolution of Ciobanu-Turaev Conjecture 1 (arXiv:2604.22375)'
   description: >-
-    Complete resolution and end-to-end Lean 4.35.0 formalization of Conjecture 1 of Laura Ciobanu
-    and Daniel Turaev ("Visibly Pushdown Languages in Groups", arXiv:2604.22375, submitted April
-    24, 2026; full version of conference paper accepted to DLT 2026): in any group G, the class of
-    subsets S whose full preimage under a canonical evaluation homomorphism pi : Sigma* -> G is a
-    visibly pushdown language (VPL) is precisely the class of recognisable subsets of G. Proves
-    the sharp deterministic state-complexity collapse |{g^{-1} S : g in G}| <= |Q| (zero stack
-    blowup, yielding an explicit |Q|-state DFA and normal subgroup of index dividing |Q|!) under
-    both final-state and empty-stack acceptance, formalizes Alur-Madhusudan (STOC 2004)
-    determinization from scratch (preserving both acceptance modes with 2^(|Q|^2 + |Q|) states),
-    proves both directions of the equivalence, recovers Ciobanu-Turaev's Word Problem Theorem with
-    the sharp bound |G| <= |Q|, and includes a sharpness calibration witness on
-    Multiplicative (ZMod k) over a nontrivial pushdown alphabet with both call and return symbols.
+    Mixed-origin Lean 4.35.0 formalization combining a from-scratch formalization of Alur-Madhusudan (STOC
+    2004) NVPA determinization (`nvpa_determinization`) and independent proofs of the Word Problem Theorem
+    (`word_problem_vpl_card_le`, sharpened to |G| <= |Q|) and converse direction (`recognisable_preimage_dvpa`)
+    from Laura Ciobanu and Daniel Turaev ("Visibly Pushdown Languages in Groups", arXiv:2604.22375, DLT
+    2026) with original proofs by Jacob (@Jac0xb) resolving Conjecture 1 of arXiv:2604.22375 (`ciobanu_turaev_conjecture_1`,
+    `dvpa_preimage_leftTranslates_card_le`, `dvpa_preimage_recognisable_and_dfa`): in any group G, the
+    subsets whose full preimage under a surjective evaluation homomorphism pi : Sigma* -> G is a visibly
+    pushdown language are precisely the recognisable subsets of G, with sharp deterministic state-complexity
+    bound |{g^{-1} S : g in G}| <= |Q| (zero stack blowup). An elementary cyclic sharpness check on Multiplicative
+    (ZMod k) is retained as an ancillary check in Solution modules rather than a selected result. Novelty
+    is stated relative to Conjecture 1 in arXiv:2604.22375 and the cited papers; broader priority across
+    the wider literature is left open.
   authors:
-    - "Jacob (@Jac0xb)"
-  license: "Apache-2.0"
+  - Jacob (@Jac0xb)
+  license: Apache-2.0
   responsible_maintainers:
-    - "Jacob (@Jac0xb)"
-
+  - Jacob (@Jac0xb)
 classification:
-  arxiv: ["math.GR", "cs.FL"]
-  msc2020: ["20F10", "68Q45", "20F65"]
-
+  arxiv:
+  - math.GR
+  - cs.FL
+  msc2020:
+  - 20F10
+  - 68Q45
+  - 20F65
 sources:
-  - title: "Complete Resolution of Ciobanu-Turaev Conjecture 1 (arXiv:2604.22375 / DLT 2026)"
-    type: "original-proof"
-    relationship: "other"
-    note: "AI-assisted mathematical proof and Lean 4 formalization under human oversight."
-  - title: "Visibly Pushdown Languages in Groups"
-    authors: ["Laura Ciobanu", "Daniel Turaev"]
-    year: 2026
-    location: "https://arxiv.org/abs/2604.22375"
-    type: "paper"
-    relationship: "background"
-    note: >-
-      Submitted April 24, 2026 (v1; math.GR, cs.FL; full version of conference paper accepted to
-      DLT 2026). Defines visibly pushdown automata (Definition 1) and conjectures (Conjecture 1 /
-      Section 3.1) that in any group, the class of sets whose full preimage is a VPL is precisely
-      the class of recognisable sets. Verified verbatim against arxiv.org/abs/2604.22375 and
-      indexed arxiv.org/html/2604.22375 excerpts (Definition 1, abstract, Section 3.1); full PDF
-      not directly downloaded.
-  - title: "Visibly pushdown languages"
-    authors: ["Rajeev Alur", "P. Madhusudan"]
-    year: 2004
-    location: "https://doi.org/10.1145/1007352.1007390"
-    type: "paper"
-    relationship: "background"
-    note: "Proceedings of the 36th Annual ACM Symposium on Theory of Computing (STOC '04), June 2004, pp. 202-211. Introduces visibly pushdown automata and proves determinization (formalized here from scratch)."
-
+- title: Visibly Pushdown Languages in Groups
+  authors:
+  - Laura Ciobanu
+  - Daniel Turaev
+  year: 2026
+  location: https://arxiv.org/abs/2604.22375
+  type: paper
+  relationship: independently-proves
+  note: >-
+    Mixed project (source-based origin): Submitted April 24, 2026 (v1; math.GR, cs.FL; full version of
+    conference paper accepted to DLT 2026). `word_problem_vpl_card_le` and `recognisable_preimage_dvpa`
+    independently prove and sharpen the Word Problem Theorem (|G| <= |Q|) and converse direction from
+    this paper. The forward recognisability direction resolving Conjecture 1 (`ciobanu_turaev_conjecture_1`)
+    and the sharp deterministic state-complexity collapse (`dvpa_preimage_leftTranslates_card_le`, `dvpa_preimage_recognisable_and_dfa`)
+    are original proofs by Jacob (@Jac0xb) with AI assistance; broader priority beyond the cited papers
+    is left open.
+- title: Visibly pushdown languages
+  authors:
+  - Rajeev Alur
+  - P. Madhusudan
+  year: 2004
+  location: https://doi.org/10.1145/1007352.1007390
+  type: paper
+  relationship: formalizes
+  note: >-
+    Proceedings of the 36th Annual ACM Symposium on Theory of Computing (STOC '04), June 2004, pp. 202-211.
+    `nvpa_determinization` formalizes Alur-Madhusudan's NVPA determinization construction from scratch
+    (preserving both final-state and empty-stack acceptance).
 related_formalizations: []
-
 status:
   scope: >-
-    Complete end-to-end Lean 4.35.0 formalization of Ciobanu-Turaev Conjecture 1 (arXiv:2604.22375)
-    for arbitrary groups G and arbitrary pushdown alphabets (Sigma, alpha) with surjective
-    evaluation map evalWord pi : List Sigma -> G: proves the sharp deterministic left-translate
-    state bound |{g^{-1} S}| <= |Q| (dvpa_preimage_leftTranslates_card_le), recognisability and
-    zero-blowup |Q|-state DFA collapse (dvpa_preimage_recognisable_and_dfa), complete from-scratch
-    Alur-Madhusudan determinization preserving both final-state and empty-stack acceptance
-    (nvpa_determinization), full resolution of Conjecture 1 for nondeterministic VPAs
-    (ciobanu_turaev_conjecture_1), the converse direction for arbitrary partitions
-    (recognisable_preimage_dvpa), the quantitative Word Problem bound |G| <= |Q|
-    (word_problem_vpl_card_le), and the sharp cyclic calibration witness attaining |G| = |Q| = k
-    over a nontrivial call/return pushdown alphabet (zmod_sharpness_calibration).
+    Complete end-to-end Lean 4.35.0 formalization of Ciobanu-Turaev Conjecture 1 (arXiv:2604.22375) for
+    arbitrary groups G and arbitrary pushdown alphabets (Sigma, alpha) with surjective evaluation map
+    evalWord pi : List Sigma -> G: proves the sharp deterministic left-translate state bound |{g^{-1}
+    S}| <= |Q| (dvpa_preimage_leftTranslates_card_le), recognisability and zero-blowup |Q|-state DFA collapse
+    (dvpa_preimage_recognisable_and_dfa), complete from-scratch Alur-Madhusudan determinization preserving
+    both final-state and empty-stack acceptance (nvpa_determinization), full resolution of Conjecture
+    1 for nondeterministic VPAs (ciobanu_turaev_conjecture_1), the converse direction for arbitrary partitions
+    (recognisable_preimage_dvpa), the quantitative Word Problem bound |G| <= |Q| (word_problem_vpl_card_le)
+    (with an ancillary cyclic sharpness check retained in Solution modules).
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: ["propext", "Classical.choice", "Quot.sound"]
-
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
 automation:
   methods:
-    - method: "agent"
-      models: ["AI-assisted (LLM)"]
-      framework: "Automated theorem proving workflow"
-      tool_setup: "AI-assisted mathematical proof discovery and Lean 4.35.0 formalization with Mathlib."
+  - method: agent
+    models:
+    - AI-assisted (LLM)
+    framework: Automated theorem proving workflow
+    tool_setup: AI-assisted mathematical proof discovery and Lean 4.35.0 formalization with Mathlib.
   notes: >-
-    Formalized in Lean 4.35.0 with Mathlib with AI assistance under human review by Jacob (@Jac0xb).
-    Checked locally prior to submission with `lake build` and `lake comparator --config
-    comparator.json --paranoid`; authoritative build, warning, and kernel verification results for
-    this commit are recorded in Palomar's mechanical verification report.
+    Formalized in Lean 4.35.0 with Mathlib with AI assistance under human review by Jacob (@Jac0xb). Checked
+    locally prior to submission with `lake build` and `lake comparator --config comparator.json --paranoid`;
+    authoritative build, warning, and kernel verification results for this commit are recorded in Palomar's
+    mechanical verification report.
 fidelity:
-  divergences: >-
-    None known relative to Definition 1 and Conjecture 1 of arXiv:2604.22375.
+  divergences: None known relative to Definition 1 and Conjecture 1 of arXiv:2604.22375.
 review:
-  status: "self-assessed"
-  reviewers: ["Jacob (@Jac0xb)"]
+  status: self-assessed
+  reviewers:
+  - Jacob (@Jac0xb)
   notes: >-
-    Definitions, theorem statements, and provenance self-assessed by Jacob (@Jac0xb) prior to
-    submission. Verified locally with `lake build` and `lake comparator --config comparator.json
-    --paranoid` (permitted axioms strictly [propext, Quot.sound, Classical.choice], no `sorry` or
-    `native_decide` in Solution modules); authoritative build, warning, and kernel checks for this
-    commit are recorded in Palomar's mechanical verification report.
+    Definitions, theorem statements, and provenance self-assessed by Jacob (@Jac0xb) prior to submission.
+    Verified locally with `lake build` and `lake comparator --config comparator.json --paranoid` (permitted
+    axioms strictly [propext, Quot.sound, Classical.choice], no `sorry` or `native_decide` in Solution
+    modules); authoritative build, warning, and kernel checks for this commit are recorded in Palomar's
+    mechanical verification report.
 alignment:
-  namespace: "VplRecognisable"
+  namespace: VplRecognisable
   statements:
-    - source: "Theorem 1a: Deterministic VPA sharp left-translate state bound |{g^{-1} S}| <= |Q|"
-      lean: "VplRecognisable.dvpa_preimage_leftTranslates_card_le"
-      module: "Challenge"
-      status: "proved"
-      note: "Proves leftTranslates S is finite of cardinality <= |Q| under final-state or empty-stack acceptance."
-    - source: "Theorem 1b: Recognisability and zero-blowup |Q|-state DFA collapse"
-      lean: "VplRecognisable.dvpa_preimage_recognisable_and_dfa"
-      module: "Challenge"
-      status: "proved"
-      note: "Proves IsRecognisable S and constructs a DFA on <= |Q| states accepting pi^{-1}(S)."
-    - source: "Theorem 2: From-scratch Alur-Madhusudan (STOC 2004) NVPA determinization"
-      lean: "VplRecognisable.nvpa_determinization"
-      module: "Challenge"
-      status: "proved"
-      note: "Constructs an equivalent 2^(|Q|^2 + |Q|)-state DVPA preserving both Accepts and AcceptsEmpty."
-    - source: "Main Theorem (Ciobanu-Turaev arXiv:2604.22375 / DLT 2026 Conjecture 1)"
-      lean: "VplRecognisable.ciobanu_turaev_conjecture_1"
-      module: "Challenge"
-      status: "proved"
-      note: "Proves every subset of a group whose full preimage is accepted by an NVPA is recognisable."
-    - source: "Converse direction: recognisable subsets have DVPA full preimages under every partition"
-      lean: "VplRecognisable.recognisable_preimage_dvpa"
-      module: "Challenge"
-      status: "proved"
-      note: "Shows IsRecognisable S implies existence of a finite-state DVPA accepting pi^{-1}(S) for any (Sigma, alpha, pi)."
-    - source: "Corollary 5.2: Quantitative Word Problem Theorem |G| <= |Q|"
-      lean: "VplRecognisable.word_problem_vpl_card_le"
-      module: "Challenge"
-      status: "proved"
-      note: "Specializes Theorem 1 to S = {1}, proving Finite G and Nat.card G <= Fintype.card Q."
-    - source: "Sharpness calibration witness on Multiplicative (ZMod k)"
-      lean: "VplRecognisable.zmod_sharpness_calibration"
-      module: "Challenge"
-      status: "proved"
-      note: "Exhibits a k-state DVPA over a nontrivial call/return alphabet accepting the word problem of Z/kZ, attaining |G| = |Q| = k."
-
-acknowledgements: "Mathlib and the Lean 4 toolchain (Lean, Lake, Comparator, NanoDa, con-ron)."
+  - source: 'Theorem 1a: Deterministic VPA sharp left-translate state bound |{g^{-1} S}| <= |Q|'
+    lean: VplRecognisable.dvpa_preimage_leftTranslates_card_le
+    module: Challenge
+    status: proved
+    note: Proves leftTranslates S is finite of cardinality <= |Q| under final-state or empty-stack acceptance.
+  - source: 'Theorem 1b: Recognisability and zero-blowup |Q|-state DFA collapse'
+    lean: VplRecognisable.dvpa_preimage_recognisable_and_dfa
+    module: Challenge
+    status: proved
+    note: Proves IsRecognisable S and constructs a DFA on <= |Q| states accepting pi^{-1}(S).
+  - source: 'Theorem 2: From-scratch Alur-Madhusudan (STOC 2004) NVPA determinization'
+    lean: VplRecognisable.nvpa_determinization
+    module: Challenge
+    status: proved
+    note: Constructs an equivalent 2^(|Q|^2 + |Q|)-state DVPA preserving both Accepts and AcceptsEmpty.
+  - source: Main Theorem (Ciobanu-Turaev arXiv:2604.22375 / DLT 2026 Conjecture 1)
+    lean: VplRecognisable.ciobanu_turaev_conjecture_1
+    module: Challenge
+    status: proved
+    note: Proves every subset of a group whose full preimage is accepted by an NVPA is recognisable.
+  - source: 'Converse direction: recognisable subsets have DVPA full preimages under every partition'
+    lean: VplRecognisable.recognisable_preimage_dvpa
+    module: Challenge
+    status: proved
+    note: >-
+      Shows IsRecognisable S implies existence of a finite-state DVPA accepting pi^{-1}(S) for any (Sigma,
+      alpha, pi).
+  - source: 'Corollary 5.2: Quantitative Word Problem Theorem |G| <= |Q|'
+    lean: VplRecognisable.word_problem_vpl_card_le
+    module: Challenge
+    status: proved
+    note: Specializes Theorem 1 to S = {1}, proving Finite G and Nat.card G <= Fintype.card Q.
+acknowledgements: Mathlib and the Lean 4 toolchain (Lean, Lake, Comparator, NanoDa, con-ron).

@@ -7,9 +7,12 @@
     "VplRecognisable.nvpa_determinization",
     "VplRecognisable.ciobanu_turaev_conjecture_1",
     "VplRecognisable.recognisable_preimage_dvpa",
-    "VplRecognisable.word_problem_vpl_card_le",
-    "VplRecognisable.zmod_sharpness_calibration"
+    "VplRecognisable.word_problem_vpl_card_le"
   ],
   "definition_names": [],
-  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
 }
